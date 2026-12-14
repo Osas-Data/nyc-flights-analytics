@@ -1,0 +1,6 @@
+nyc_flights:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: flights.duckdb

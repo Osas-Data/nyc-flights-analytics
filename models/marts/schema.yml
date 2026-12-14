@@ -1,0 +1,48 @@
+version: 2
+models:
+  - name: fct_flights
+    description: One row per scheduled departure from New York City in 2013.
+    columns:
+      - name: flight_id
+        data_tests: [unique, not_null]
+      - name: carrier_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_airlines'), field: carrier_code}
+      - name: origin_code
+        data_tests:
+          - accepted_values:
+              arguments: {values: [EWR, JFK, LGA]}
+      - name: destination_code
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_airports'), field: airport_code}
+      - name: arrival_status
+        description: Late means arriving 15 or more minutes after schedule.
+        data_tests:
+          - accepted_values:
+              arguments: {values: [on time, late, cancelled, no arrival record]}
+  - name: dim_airlines
+    description: One row per airline.
+    columns:
+      - name: carrier_code
+        data_tests: [unique, not_null]
+  - name: dim_airports
+    description: One row per airport.
+    columns:
+      - name: airport_code
+        data_tests: [unique, not_null]
+
+  - name: mart_carrier_performance
+    columns:
+      - name: carrier_code
+        data_tests: [unique, not_null]
+  - name: mart_hourly_delays
+    columns:
+      - name: scheduled_departure_hour
+        data_tests: [unique, not_null]
+  - name: mart_weather_impact
+    columns:
+      - name: weather_condition
+        data_tests: [unique, not_null]

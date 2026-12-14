@@ -1,0 +1,10 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: flights
+      - name: airlines
+      - name: airports
+      - name: planes
+      - name: weather
