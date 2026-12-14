@@ -18,4 +18,5 @@ Raw, then staging, intermediate, and fact, dimension and summary tables, with 18
 pip install -r requirements.txt
 python scripts/load_raw.py
 dbt build --profiles-dir .
+**[Live dashboard](https://nyc-flights-analytics-qrgmjfezngapp8miii53zaj.streamlit.app)**
 ```
